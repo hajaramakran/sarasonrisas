@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonrisas Sonoras</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #4ea8de;
+      --secondary: #ffb703;
+      --dark: #1a1a2e;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      background: #0f0f23;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Partículas de fondo animadas */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(78, 168, 222, 0.3);
+      border-radius: 50%;
+      animation: float-particle 15s infinite ease-in-out;
+    }
+
+    @keyframes float-particle {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Header con efecto 3D y glitch */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(15,15,35,0.95) 0%, rgba(15,15,35,0.85) 100%),
+                  url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1920') center/cover;
+      padding: 20px;
+      z-index: 1;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(78,168,222,0.15) 0%, transparent 70%);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-title {
+      font-size: 5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #4ea8de, #ffb703, #ff6b6b, #4ea8de);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 3s ease infinite, slide-in-down 1s ease-out;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(78,168,222,0.5));
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes slide-in-down {
+      from { opacity: 0; transform: translateY(-100px) rotateX(90deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .hero-subtitle {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: #e0e0e0;
+      animation: slide-in-up 1s ease-out 0.3s both;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    @keyframes slide-in-up {
+      from { opacity: 0; transform: translateY(100px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 18px 45px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(45deg, #ffb703, #ff6b6b);
+      text-decoration: none;
+      border-radius: 50px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(255, 183, 3, 0.4);
+      animation: slide-in-up 1s ease-out 0.6s both;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(255, 183, 3, 0.6);
+    }
+
+    .cta-button:hover::before {
+      left: 100%;
+    }
+
+    /* Navegación con efecto neón */
+    nav {
+      background: rgba(15, 15, 35, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(78, 168, 222, 0.3);
+      box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 0 20px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+      border-radius: 30px;
+    }
+
+    nav a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(78, 168, 222, 0.5);
+    }
+
+    nav a:hover::before {
+      opacity: 1;
+    }
+
+    /* Secciones con efecto parallax y glassmorphism */
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 20px 0;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      text-align: center;
+      background: linear-gradient(90deg, #4ea8de, #ffb703);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      animation: title-reveal 1s ease-out;
+    }
+
+    @keyframes title-reveal {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Servicios con efecto 3D y gradientes animados */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      margin-top: 30px;
+    }
+
+    .card {
+      position: relative;
+      padding: 45px 30px;
+      border-radius: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+    }
+
+    .card:nth-child(1) { background: var(--gradient-1); }
+    .card:nth-child(2) { background: var(--gradient-2); }
+    .card:nth-child(3) { background: var(--gradient-3); }
+    .card:nth-child(4) { background: var(--gradient-4); }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-20px) rotateX(10deg) rotateY(5deg) scale(1.05);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+      animation: icon-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes icon-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+    }
+
+    /* Blog con efecto spotlight */
+    #blog {
+      background: linear-gradient(135deg, rgba(78,168,222,0.1) 0%, rgba(255,183,3,0.1) 100%);
+      border-radius: 30px;
+      margin: 60px 20px;
+    }
+
+    #blog h3 {
+      font-size: 2.2rem;
+      color: #ffb703;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #blog p {
+      font-size: 1.2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      color: #e0e0e0;
+    }
+
+    /* Contacto con efecto holográfico */
+    #contacto {
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 1.3rem;
+      padding: 20px 40px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50px;
+      border: 2px solid rgba(78,168,222,0.3);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-item:hover {
+      transform: scale(1.05) translateX(10px);
+      border-color: var(--secondary);
+      box-shadow: 0 10px 40px rgba(255,183,3,0.3);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      color: var(--secondary);
+      animation: icon-pulse 2s infinite;
+    }
+
+    @keyframes icon-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Footer con efecto neón */
+    footer {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      border-top: 3px solid var(--primary);
+      box-shadow: 0 -10px 40px rgba(78,168,222,0.2);
+    }
+
+    footer p {
+      font-size: 1.2rem;
+      color: #fff;
+      animation: neon-flicker 3s infinite;
+    }
+
+    @keyframes neon-flicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary); }
+      50% { opacity: 0.85; text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary); }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+
+    .scroll-indicator i {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(20px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 3rem; }
+      .hero-subtitle { font-size: 1.3rem; }
+      h2 { font-size: 2.2rem; }
+      .card-icon { font-size: 3rem; }
+      nav a { display: block; margin: 10px 0; }
+      .card { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Partículas de fondo -->
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <div class="hero-content">
+      <h1 class="hero-title">Sonrisas Sonoras</h1>
+      <p class="hero-subtitle">Pequeñas sonrisas, grandes sonidos</p>
+      <a href="#contacto" class="cta-button"><i class="fas fa-calendar-check"></i> Reservar cita</a>
+    </div>
+    <div class="scroll-indicator">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+    <a href="#nosotros"><i class="fas fa-users"></i> Quiénes somos</a>
+    <a href="#servicios"><i class="fas fa-concierge-bell"></i> Servicios</a>
+    <a href="#blog"><i class="fas fa-blog"></i> Blog</a>
+    <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
+  </nav>
+
+  <section id="inicio">
+    <div class="glass-card">
+      <h2>Bienvenidos</h2>
+      <p style="font-size: 1.3rem; text-align: center; color: #e0e0e0;">
+        En <strong style="color: var(--secondary);">Sonrisas Sonoras</strong> cuidamos la salud auditiva infantil de forma cercana, profesional y personalizada.
+        Nuestro objetivo es ayudar a los más pequeños a descubrir el mundo de los sonidos de manera <strong style="color: var(--primary);">segura y feliz</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <h2>Quiénes somos</h2>
+    <div class="glass-card">
+      <p style="font-size: 1.3rem; text-align: center; color: #e0e0e0;">
+        Somos un gabinete especializado en <strong style="color: var(--primary);">audiología infantil</strong>. Trabajamos para detectar y tratar problemas auditivos
+        en niños y niñas mediante revisiones auditivas, adaptación de audífonos y orientación a las familias con <strong style="color: var(--secondary);">cuidado y amor</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2>Nuestros servicios</h2>
+    <div class="services">
+      <div class="card">
+        <i class="fas fa-ear-listen card-icon"></i>
+        <h3>Revisiones auditivas</h3>
+        <p>Realizamos pruebas auditivas infantiles para detectar posibles dificultades de audición de forma temprana.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-headphones-alt card-icon"></i>
+        <h3>Adaptación de audífonos</h3>
+        <p>Ayudamos a elegir el audífono más adecuado para cada niño, con prueba y ajuste personalizado.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-chart-line card-icon"></i>
+        <h3>Seguimiento audiológico</h3>
+        <p>Controlamos la evolución auditiva de nuestros pacientes con revisiones periódicas especializadas.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-family card-icon"></i>
+        <h3>Asesoramiento familiar</h3>
+        <p>Ofrecemos orientación y apoyo a las familias sobre salud auditiva infantil con seguimiento continuo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2>Blog</h2>
+    <h3>¿Cómo detectar problemas auditivos en niños?</h3>
+    <p>
+      La detección temprana de problemas auditivos es fundamental para el desarrollo del lenguaje y el aprendizaje infantil.
+      Por ello, es importante realizar <strong>revisiones auditivas periódicas</strong> desde los primeros meses de vida.
+    </p>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Calle Mayor 25, Madrid</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>912 345 678</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>info@sonrisassonoras.es</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Sonrisas Sonoras - Gabinete de Audiología Infantil <i class="fas fa-heart" style="color: #ff6b6b;"></i></p>
+  </footer>
+
+  <script>
+    // Generar partículas dinámicamente
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 50;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+      particle.style.width = particle.style.height = (5 + Math.random() * 10) + 'px';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Efecto tilt 3D en tarjetas
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-20px) scale(1.05)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+      });
+    });
+
+    // Animación al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(50px)';
+      section.style.transition = 'all 0.8s ease-out';
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
